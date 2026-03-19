@@ -1,0 +1,37 @@
+module:
+  name: claude
+  description: Claude Code with Google Vertex AI authentication
+  dependencies: []
+  priority: 50
+
+parameters:
+  gcloud_auth:
+    type: string
+    description: "Run Google Cloud authentication setup"
+    options:
+      - yes
+      - no
+
+environment:
+  CLAUDE_CODE_USE_VERTEX: "1"
+  CLOUD_ML_REGION: "us-east5"
+  ANTHROPIC_VERTEX_PROJECT_ID: "itpc-gcp-ai-eng-claude"
+
+lifecycle:
+  before:
+    - setup-gcloud-repo.sh
+  after:
+    - gcloud-auth.sh
+    - install-claude.sh
+
+packages:
+  dnf:
+    - libxcrypt-compat
+    - google-cloud-cli
+  cargo: []
+  npm: []
+
+stow:
+  target: $HOME
+  conflicts: warn
+
